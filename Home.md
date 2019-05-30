@@ -53,3 +53,63 @@ Write a .seq file from host to the attached disk image
 
 ``
 write "filename" "filename,s"
+``
+
+### VICE MONITOR
+
+```
+break <memoty>
+g - goto until next break point is reached
+n - goto next instruction
+dis [<number>] - disable breakpoint (ALL if no input specified)
+en [<number>]  - enable breakpoint (ALL if no input specified)
+del [<number>] - delete breakpoint (ALL if no input specified)
+```
+
+### Turbo Assembler command hints
+
+Load prg from disk to memory address
+
+``
+{SHIFT+L - load to memory addr
+``
+
+Save a file with the content of a memory range (reccomanded in place of standard {5 in some cases)
+
+``
+{SHIFT+S - save to memory addr
+``
+
+### BASIC command hints
+
+Show disk content
+
+``
+LOAD"$",8
+``
+
+Delete a file
+
+``
+OPEN1,8,15,"S:FILENAME":CLOSE1
+``
+
+Load data in memory
+
+```
+10 sys 57812"<file>",8
+20 poke781,<LO>:poke782,<HI>
+30 poke780,0
+40 sys65493
+```
+
+Program Restore to make jump at address x ($8000 in the case below)
+
+```
+POKE 792,0: POKE 793,128
+```
+
+HI = hi byte in decimal
+LO = lo byte in decimal
+
+
