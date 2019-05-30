@@ -113,3 +113,13 @@ HI = hi byte in decimal
 LO = lo byte in decimal
 
 
+## Debug for fun
+
+### International Soccer
+
+![screenshot](https://github.com/fstarred/c64-playground/blob/master/docs/images/International_Soccer.png?raw=true)
+
+* Player color selection screen is in BITMAP graphic mode
+* Multiplexing can occurs during gameplay
+* Height of each sprite is doubled
+* Speedcode 
