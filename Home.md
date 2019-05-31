@@ -57,14 +57,46 @@ write "filename" "filename,s"
 
 ### VICE MONITOR
 
+Vice monitor is an integrated VICE tool that help developers to DEBUG its software.
+
+Let's see most common commands:
+
 ```
-break <memoty>
+break <memory address> - place a breakpoint at memory address
 g - goto until next break point is reached
 n - goto next instruction
 dis [<number>] - disable breakpoint (ALL if no input specified)
 en [<number>]  - enable breakpoint (ALL if no input specified)
 del [<number>] - delete breakpoint (ALL if no input specified)
 ```
+
+#### What is the memory address of my code ???
+
+Simple answer: place a label before your opcode.
+
+example:
+
+```
+mydebuglabel
+  sta $0400
+```
+
+In order to achieve what value the Accumulator contains where stores to $0400, you need to know the _mydebuglabel_'s memory address.
+Use this command with Turbo assembler / Turbo Macro Pro with:
+
+``
+{u+*
+``
+
+*Notice:* Remember to assemble your program before running this or you may get wrong memory address values
+
+If you're using Cross-Asm software like _64Tasm_ instead, run the compiler with option:
+
+``
+-l labels.txt
+``
+
+This write all the label's info into _labels.txt_ file
 
 ### Turbo Assembler command hints
 
@@ -80,6 +112,9 @@ Save a file with the content of a memory range (reccomanded in place of standard
 {SHIFT+S - save to memory addr
 ``
 
+``
+{u+* - show labels
+``
 ### BASIC command hints
 
 Show disk content
