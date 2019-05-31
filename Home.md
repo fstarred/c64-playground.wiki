@@ -88,7 +88,17 @@ Use this command with Turbo assembler / Turbo Macro Pro with:
 {u+*
 ``
 
+The output produces is like this:
+
+``
+mydebuglabel = $1376
+``
+
+Now, to put a breakpoint just type 'break 1376' on VICE MONITOR and then 'g' to run the assembled program.
+
 *Notice:* Remember to assemble your program before running this or you may get wrong memory address values
+
+#### Labels with 64tasm
 
 If you're using Cross-Asm software like _64Tasm_ instead, run the compiler with option:
 
